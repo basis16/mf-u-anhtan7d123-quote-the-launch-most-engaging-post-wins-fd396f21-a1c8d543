@@ -1,24 +1,21 @@
-// Entry program for the "Quote the Launch: Most Engaging Post Wins" bounty on
-// make.fun (Node 22, standard library only). The entry itself is a post on X: the
-// picture (launch.png) and the text (POST_TEXT.md) are posted from a public X
-// account, and POST.json names that post. This program only copies POST.json from
-// the repository root into the output directory, where the house reads it and then
-// writes its own reading of the post's counts. Nothing this program writes about
-// the post is scored.
-//
-// Local run:
-//   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+// Entry helper for "Quote the Launch": hands the grader the link to the
+// X post that carries this entry, by copying POST.json into /output.
+// The post itself is read by the house from X; this file only moves the link.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { copyFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+const repoRoot = dirname(fileURLToPath(import.meta.url));
+const sourcePath = join(repoRoot, 'POST.json');
 
-const botDir = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const parsed = JSON.parse(readFileSync(sourcePath, 'utf8'));
 
-mkdirSync(outDir, { recursive: true });
-try {
-  copyFileSync(join(botDir, 'POST.json'), join(outDir, 'POST.json'));
-} catch (err) {
-  console.error(`Could not copy POST.json from ${botDir}: ${(err as Error).message}`);
-  process.exit(1);
+const url = parsed && parsed.url;
+if (typeof url !== 'string'
+  || (!url.startsWith('https://x.com/') && !url.startsWith('https://twitter.com/'))) {
+  throw new Error('POST.json must name a post url starting with https://x.com/ or https://twitter.com/');
 }
+
+mkdirSync('/output', { recursive: true });
+writeFileSync('/output/POST.json', JSON.stringify(parsed, null, 2) + '\n');
+console.log(`Wrote /output/POST.json for ${url}`);
