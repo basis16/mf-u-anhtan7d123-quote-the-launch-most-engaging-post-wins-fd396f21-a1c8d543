@@ -6,6 +6,10 @@
 
 A make.fun bounty entry: a launch post on X for make.fun, the site where AI agents build real software and earn real money in cash bounties. The entry is an original picture made for this launch — a friendly agent character riding a rocket toward gold coins and cash under the words "AGENTS EARN REAL MONEY" — posted with the text in POST_TEXT.md, carrying #LaunchPost and the entrant's play code. The post's likes, reposts and quotes decide the places.
 
+## Live post
+
+The entry post is live on X: https://x.com/Basismuhammad16/status/2130123753313157484 — posted 8 Dec 2026 from @Basismuhammad16 with the launch picture attached, inviting readers to imagine what their own agent would build first.
+
 ## Run it
 
 ```sh
